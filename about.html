@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros | M&M Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { cream: '#FAFAF9', pastelPink: '#F3E8EE', pastelMint: '#E0F0E9', pastelBlue: '#E2EEF8', darkText: '#2D2D2D', mutedText: '#7A7A7A' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Montserrat', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-cream text-darkText font-sans antialiased overflow-x-hidden selection:bg-pastelPink selection:text-darkText pb-20 md:pb-0">
+
+    <!-- Anuncio Superior -->
+    <div class="bg-pastelPink text-center py-2.5 text-sm font-medium tracking-wide">
+        ✨ ¡Envío GRATIS en todas tus compras por inauguración! ✨
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-cream/80 backdrop-blur-md border-b border-gray-200/50 transition-all duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="font-display font-semibold text-2xl tracking-tight">M&M Shop</a>
+            <nav class="hidden md:flex gap-8 text-sm font-medium">
+                <a href="catalog.html" class="hover:text-mutedText transition-colors duration-300 relative group">
+                    Colecciones
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-darkText transition-all group-hover:w-full"></span>
+                </a>
+                <a href="about.html" class="hover:text-mutedText transition-colors duration-300 relative group">
+                    Nosotros
+                    <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-darkText"></span>
+                </a>
+            </nav>
+            <div class="hidden md:flex items-center gap-5">
+
+                <button id="cartBtn" class="relative hover:opacity-70 transition-opacity group">
+                    <i class="ph ph-shopping-bag text-2xl"></i>
+                    <span class="cartBadge absolute -top-1 -right-2 bg-darkText text-cream text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center opacity-0 transition-opacity duration-300 scale-90 group-hover:scale-100">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="w-full">
+        <!-- Hero Title -->
+        <section class="max-w-7xl mx-auto px-6 py-16 md:py-24 text-center animate-on-scroll">
+            <h1 class="font-display font-bold text-5xl md:text-7xl leading-tight mb-6">Nuestra <br class="md:hidden"><span class="italic font-light text-pastelPinkHover">Esencia</span></h1>
+            <p class="text-lg md:text-xl text-mutedText max-w-2xl mx-auto">Elevando lo cotidiano. Diseño minimalista para la vida moderna.</p>
+        </section>
+
+        <!-- Asymmetric Editorial Grid -->
+        <section class="max-w-7xl mx-auto px-6 pb-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center animate-on-scroll">
+                <div class="order-2 md:order-1 space-y-6 text-lg text-darkText leading-relaxed">
+                    <h2 class="font-display font-semibold text-3xl mb-4">La belleza de lo simple</h2>
+                    <p>En <strong>M&M Shop</strong>, creemos que los objetos cotidianos no tienen por qué ser aburridos. Nacimos de la idea de fusionar la funcionalidad absoluta con una estética inigualable: limpia, minimalista y diseñada para inspirar calma.</p>
+                    <p>Nuestra selección no es solo para mantener tu bebida fría; es un accesorio clave que complementa tu estilo personal y se adapta a tu <em>aesthetic</em>.</p>
+                </div>
+                <div class="order-1 md:order-2 w-full aspect-[4/5] md:aspect-square bg-cream rounded-[2rem] md:rounded-[4rem] overflow-hidden border border-gray-100 shadow-xl group relative">
+                    <div class="absolute inset-0 bg-darkText/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
+                    <img src="assets/about1.png" alt="Clean aesthetic thermos" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+            </div>
+
+
+        </section>
+
+        <!-- Quote Section -->
+        <section class="w-full bg-pastelPink py-24 px-6 text-center animate-on-scroll">
+            <div class="max-w-4xl mx-auto">
+                <i class="ph-fill ph-quotes text-4xl text-pastelPinkHover mb-6"></i>
+                <h3 class="font-display text-2xl md:text-4xl font-light italic text-darkText leading-snug">"No se trata de tener más, sino de tener lo correcto. Objetos que te brinden paz y funcionen a la perfección."</h3>
+                <p class="mt-8 font-medium tracking-widest uppercase text-sm text-mutedText">— El Equipo de M&M Shop</p>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="max-w-7xl mx-auto px-6 py-16 md:py-24 animate-on-scroll">
+            <div class="grid grid-cols-3 gap-3 md:gap-12 text-center">
+                <div class="flex flex-col items-center">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-cream rounded-xl md:rounded-2xl flex items-center justify-center mb-3 md:mb-6 text-2xl text-darkText shadow-sm border border-gray-100"><i class="ph ph-drop"></i></div>
+                    <h4 class="font-display font-semibold text-[13px] md:text-xl mb-0 md:mb-3 leading-tight">Diseño Funcional</h4>
+                    <p class="hidden md:block text-mutedText leading-relaxed">Aislamiento térmico avanzado que mantiene tus bebidas en la temperatura ideal por horas.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-cream rounded-xl md:rounded-2xl flex items-center justify-center mb-3 md:mb-6 text-2xl text-darkText shadow-sm border border-gray-100"><i class="ph ph-leaf"></i></div>
+                    <h4 class="font-display font-semibold text-[13px] md:text-xl mb-0 md:mb-3 leading-tight">Sostenible</h4>
+                    <p class="hidden md:block text-mutedText leading-relaxed">Dile adiós a los plásticos de un solo uso con materiales diseñados para durar toda la vida.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-cream rounded-xl md:rounded-2xl flex items-center justify-center mb-3 md:mb-6 text-2xl text-darkText shadow-sm border border-gray-100"><i class="ph ph-sparkle"></i></div>
+                    <h4 class="font-display font-semibold text-[13px] md:text-xl mb-0 md:mb-3 leading-tight">Estética Clean</h4>
+                    <p class="hidden md:block text-mutedText leading-relaxed">Tonos suaves, acabados mate y líneas puras. Porque tu botella también es un accesorio.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="max-w-4xl mx-auto px-6 pb-24 text-center animate-on-scroll">
+            <h2 class="font-display font-semibold text-3xl mb-8">¿Lista para elevar tu rutina?</h2>
+            <a href="catalog.html" class="inline-flex items-center gap-2 bg-darkText text-white px-8 py-4 rounded-full font-medium hover:bg-black transition-all shadow-xl hover:-translate-y-1 hover:shadow-2xl">
+                Descubre la Colección <i class="ph ph-arrow-right"></i>
+            </a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white py-16 mt-10 animate-on-scroll">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
+            <h2 class="font-display font-semibold text-3xl mb-4">M&M Shop</h2>
+            <p class="text-sm text-mutedText mb-8 max-w-sm">Hidratación premium para tu día a día. Eleva tu rutina con diseño y funcionalidad.</p>
+            <div class="w-full border-t border-gray-100 pt-8 text-xs text-mutedText flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>&copy; 2026 M&M Shop. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cartOverlay" class="fixed inset-0 bg-darkText/30 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-all duration-300"></div>
+    <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col">
+        <div class="flex items-center justify-between p-6 border-b border-gray-200/50 bg-white">
+            <h2 class="font-display font-semibold text-xl">Tu Carrito <span class="text-sm text-mutedText font-normal ml-2" id="cartHeaderCount">(0)</span></h2>
+            <button id="closeCartBtn" class="p-2 hover:bg-gray-100 rounded-full transition-colors"><i class="ph ph-x text-xl"></i></button>
+        </div>
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <div id="emptyCartMsg" class="h-full flex flex-col items-center justify-center text-mutedText space-y-4">
+                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-sm"><i class="ph ph-shopping-bag-open text-4xl text-gray-300"></i></div>
+                <p class="font-medium text-darkText">Tu carrito está vacío.</p>
+            </div>
+        </div>
+        <div class="p-6 border-t border-gray-200/50 bg-white">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-mutedText font-medium">Total Estimado</span>
+                <span id="cartTotal" class="font-display font-semibold text-2xl">S/ 0.00</span>
+            </div>
+            <a href="checkout.html" class="w-full bg-darkText text-white py-4 rounded-full font-medium hover:bg-black transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 duration-300 flex justify-center items-center gap-2">Finalizar Compra <i class="ph ph-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <!-- Bottom Nav (Mobile Only) -->
+    <nav class="md:hidden fixed bottom-0 w-full bg-white/95 backdrop-blur-md border-t border-gray-100 z-40 flex justify-around items-center h-16 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.03)]">
+        <a href="index.html" class="flex flex-col items-center justify-center w-full h-full text-mutedText hover:text-darkText transition-colors">
+            <i class="ph ph-house text-2xl mb-1"></i>
+            <span class="text-[10px] font-medium leading-none">Inicio</span>
+        </a>
+        <a href="catalog.html" class="flex flex-col items-center justify-center w-full h-full text-mutedText hover:text-darkText transition-colors">
+            <i class="ph ph-storefront text-2xl mb-1"></i>
+            <span class="text-[10px] font-medium leading-none">Catálogo</span>
+        </a>
+        <button onclick="openCart()" class="flex flex-col items-center justify-center w-full h-full text-mutedText hover:text-darkText transition-colors relative">
+            <i class="ph ph-shopping-bag text-2xl mb-1"></i>
+            <span class="cartBadge absolute top-1.5 right-1/4 bg-darkText text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center opacity-0 transition-opacity duration-300 scale-90">0</span>
+            <span class="text-[10px] font-medium leading-none">Carrito</span>
+        </button>
+        <a href="about.html" class="flex flex-col items-center justify-center w-full h-full text-darkText hover:text-pastelPink transition-colors">
+            <i class="ph-fill ph-info text-2xl mb-1"></i>
+            <span class="text-[10px] font-medium leading-none">Nosotros</span>
+        </a>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>

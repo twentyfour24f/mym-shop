@@ -1,0 +1,58 @@
+/* Custom Scrollbar for Drawer */
+#cartItemsContainer::-webkit-scrollbar {
+    width: 4px;
+}
+
+#cartItemsContainer::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#cartItemsContainer::-webkit-scrollbar-thumb {
+    background: #E8D5E0; /* pastelPinkHover */
+    border-radius: 10px;
+}
+
+#cartItemsContainer::-webkit-scrollbar-thumb:hover {
+    background: #D8B7C9;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Subtle selection color */
+::selection {
+    background-color: #F3E8EE; /* pastelPink */
+    color: #2D2D2D; /* darkText */
+}
+
+/* Toast Animation */
+@keyframes slideUpToast {
+    from { transform: translate(-50%, 20px); opacity: 0; }
+    to { transform: translate(-50%, 0); opacity: 1; }
+}
+.animate-slide-up-toast {
+    animation: slideUpToast 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hide scrollbar for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Scroll Animations */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}

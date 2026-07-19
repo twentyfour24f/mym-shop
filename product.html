@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto | M&M Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { cream: '#FAFAF9', pastelPink: '#F3E8EE', pastelPinkHover: '#EAD3E0', pastelMint: '#E0F0E9', pastelBlue: '#E2EEF8', darkText: '#2D2D2D', mutedText: '#7A7A7A' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Montserrat', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-cream text-darkText font-sans antialiased overflow-x-hidden selection:bg-pastelPink selection:text-darkText pb-24 md:pb-0">
+
+    <!-- Anuncio Superior -->
+    <div class="bg-pastelPink text-center py-2.5 text-sm font-medium tracking-wide">
+        ✨ ¡Envío GRATIS en todas tus compras por inauguración! ✨
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-cream/80 backdrop-blur-md border-b border-gray-200/50 transition-all duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="font-display font-semibold text-2xl tracking-tight">M&M Shop</a>
+            <nav class="hidden md:flex gap-8 text-sm font-medium">
+                <a href="catalog.html" class="hover:text-mutedText transition-colors duration-300 relative group">
+                    Colecciones
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-darkText transition-all group-hover:w-full"></span>
+                </a>
+                <a href="about.html" class="hover:text-mutedText transition-colors duration-300 relative group">
+                    Nosotros
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-darkText transition-all group-hover:w-full"></span>
+                </a>
+            </nav>
+            <div class="hidden md:flex items-center gap-5">
+
+                <button id="cartBtn" class="relative hover:opacity-70 transition-opacity group">
+                    <i class="ph ph-shopping-bag text-2xl"></i>
+                    <span class="cartBadge absolute -top-1 -right-2 bg-darkText text-cream text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center opacity-0 transition-opacity duration-300 scale-90 group-hover:scale-100">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12 md:py-24">
+        <a href="catalog.html" class="inline-flex items-center gap-2 text-sm text-mutedText hover:text-darkText transition-colors mb-10">
+            <i class="ph ph-arrow-left"></i> Volver al catálogo
+        </a>
+        
+        <div class="grid md:grid-cols-2 gap-12 md:gap-20">
+            <!-- Image Side -->
+            <div class="flex flex-col gap-4 w-full">
+                <!-- Main Image Carousel Container -->
+                <div class="relative w-full aspect-[4/5] sm:aspect-square md:aspect-auto md:h-[600px] bg-white rounded-xl overflow-hidden group border border-gray-200">
+                    
+                    <!-- The Scrollable Track -->
+                    <div id="galleryTrack" class="w-full h-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth relative">
+                        <!-- JS renders slides here -->
+                    </div>
+                    
+                    <!-- Arrows (Desktop) -->
+                    <button id="prevSlide" class="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-md items-center justify-center text-gray-400 hover:text-darkText transition-all duration-300 z-20 opacity-0 group-hover:opacity-100 hover:scale-105"><i class="ph ph-caret-left text-lg"></i></button>
+                    <button id="nextSlide" class="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-md items-center justify-center text-gray-400 hover:text-darkText transition-all duration-300 z-20 opacity-0 group-hover:opacity-100 hover:scale-105"><i class="ph ph-caret-right text-lg"></i></button>
+
+                    <!-- Mobile Dots -->
+                    <div id="galleryDots" class="md:hidden absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20">
+                        <!-- JS renders dots here -->
+                    </div>
+                </div>
+
+                <!-- Desktop Thumbnails (Horizontal below main image) -->
+                <div id="galleryThumbnails" class="hidden md:grid grid-cols-4 gap-4 w-full pt-1">
+                    <!-- JS renders thumbnails here -->
+                </div>
+            </div>
+            
+            <!-- Details Side -->
+            <div class="flex flex-col justify-center">
+                <h1 id="prodName" class="font-display font-bold text-4xl md:text-5xl leading-tight mb-4 text-darkText"></h1>
+                <p id="prodPrice" class="text-2xl font-medium text-darkText mb-8"></p>
+                
+                <p id="prodDesc" class="text-mutedText leading-relaxed mb-10 text-lg"></p>
+                
+                <hr class="border-gray-200 mb-10">
+                
+                <div class="fixed md:static bottom-0 left-0 w-full md:w-auto bg-white/95 md:bg-transparent backdrop-blur-md md:backdrop-blur-none p-4 md:p-0 border-t border-gray-100 md:border-none z-40 flex flex-row gap-4 mb-0 md:mb-12 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] md:shadow-none pb-safe">
+                    <div class="flex items-center justify-between border border-gray-200 rounded-full px-4 md:px-6 py-3 md:py-4 w-32 md:w-40 bg-white flex-shrink-0">
+                        <button id="qtyMinus" class="hover:text-pastelPinkHover transition-colors"><i class="ph ph-minus"></i></button>
+                        <span id="qtyNum" class="font-medium text-lg">1</span>
+                        <button id="qtyPlus" class="hover:text-pastelPinkHover transition-colors"><i class="ph ph-plus"></i></button>
+                    </div>
+                    
+                    <button id="addToCartBtn" class="flex-1 bg-darkText text-white py-3 md:py-4 rounded-full font-medium hover:bg-black transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 duration-300 flex justify-center items-center gap-2 text-sm md:text-base">
+                        Añadir al carrito <i class="ph ph-shopping-bag"></i>
+                    </button>
+                </div>
+                
+                <!-- Beneficios en producto -->
+                <div class="grid grid-cols-2 gap-6 pt-8 border-t border-gray-200/60">
+                    <div class="flex items-start gap-3">
+                        <div class="mt-1"><i class="ph ph-thermometer text-xl text-mutedText"></i></div>
+                        <div>
+                            <h4 class="font-medium text-sm text-darkText">Aislamiento Premium</h4>
+                            <p class="text-xs text-mutedText mt-1">Doble pared de acero inoxidable.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="mt-1"><i class="ph ph-shield-check text-xl text-mutedText"></i></div>
+                        <div>
+                            <h4 class="font-medium text-sm text-darkText">Garantía M&M</h4>
+                            <p class="text-xs text-mutedText mt-1">Materiales libres de BPA.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Sección de Productos Similares -->
+    <section class="max-w-7xl mx-auto px-6 py-8 md:py-12 border-t border-gray-200 mt-4 md:mt-10">
+        <h2 class="font-display font-semibold text-lg md:text-xl text-[#333f48] uppercase tracking-wide mb-8">Compara Productos Similares</h2>
+        
+        <div class="relative group">
+            <div id="similarProductsTrack" class="flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth pb-4">
+                <!-- JS renderiza aquí -->
+            </div>
+            <!-- Botones de navegación (Desktop) -->
+            <button id="prevSimilar" class="hidden md:flex absolute -left-4 top-[35%] -translate-y-1/2 w-8 h-12 bg-gray-300/80 hover:bg-gray-400 items-center justify-center text-white transition-colors z-10"><i class="ph ph-caret-left text-xl"></i></button>
+            <button id="nextSimilar" class="hidden md:flex absolute -right-4 top-[35%] -translate-y-1/2 w-8 h-12 bg-gray-300/80 hover:bg-gray-400 items-center justify-center text-white transition-colors z-10"><i class="ph ph-caret-right text-xl"></i></button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-16 mt-10 animate-on-scroll">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
+            <h2 class="font-display font-semibold text-3xl mb-4">M&M Shop</h2>
+            <p class="text-sm text-mutedText mb-8 max-w-sm">Hidratación premium para tu día a día. Eleva tu rutina con diseño y funcionalidad.</p>
+            <div class="w-full border-t border-gray-100 pt-8 text-xs text-mutedText flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>&copy; 2026 M&M Shop. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cartOverlay" class="fixed inset-0 bg-darkText/30 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-all duration-300"></div>
+    <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col">
+        <div class="flex items-center justify-between p-6 border-b border-gray-200/50 bg-white">
+            <h2 class="font-display font-semibold text-xl">Tu Carrito <span class="text-sm text-mutedText font-normal ml-2" id="cartHeaderCount">(0)</span></h2>
+            <button id="closeCartBtn" class="p-2 hover:bg-gray-100 rounded-full transition-colors"><i class="ph ph-x text-xl"></i></button>
+        </div>
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <div id="emptyCartMsg" class="h-full flex flex-col items-center justify-center text-mutedText space-y-4">
+                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-sm"><i class="ph ph-shopping-bag-open text-4xl text-gray-300"></i></div>
+                <p class="font-medium text-darkText">Tu carrito está vacío.</p>
+            </div>
+        </div>
+        <div class="p-6 border-t border-gray-200/50 bg-white">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-mutedText font-medium">Total Estimado</span>
+                <span id="cartTotal" class="font-display font-semibold text-2xl">S/ 0.00</span>
+            </div>
+            <a href="checkout.html" class="w-full bg-darkText text-white py-4 rounded-full font-medium hover:bg-black transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 duration-300 flex justify-center items-center gap-2">Finalizar Compra <i class="ph ph-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
